@@ -152,6 +152,66 @@ game = TicTacToe()
 # Start game
 game.play()
 
+
+Output:
+
+|  |
+
+|  |
+
+|  |
+
+Player X turn Enter row (1-3): 2
+Enter column (1-3): 2
+ 
+|  |
+
+| X |
+
+|  |
+
+Player O turn Enter row (1-3): 1
+Enter column (1-3): 1 O | |
+
+| X |
+
+|  |
+
+Player X turn Enter row (1-3): 2
+Enter column (1-3):
+Invalid input. Please enter numbers. O | |
+
+| X |
+
+|  |
+
+Player X turn Enter row (1-3): 2
+Enter column (1-3): 1 O | |
+
+X | X |
+
+|  |
+
+Player O turn Enter row (1-3): 1
+Enter column (1-3): 2 O | O |
+
+X | X |
+
+|  |
+
+Player X turn Enter row (1-3): 2
+Enter column (1-3): 3 O | O |
+ 
+ 
+X | X | X
+
+|  |
+
+Player X wins!
+
+
+
+
 VACUUM CLEANER
 
 class VacuumCleanerAgent:
@@ -270,3 +330,12 @@ def main():
 if __name__ == "__main__":
     main()
 
+Output:
+Enter starting room (A/B): a Current Room: A
+Room Status: {'A': 'Dirty', 'B': 'Dirty'} Action: Suck
+Action: Move Right
+
+Current Room: B
+Room Status: {'A': 'Clean', 'B': 'Dirty'} Action: Suck
+
+All rooms are clean!
