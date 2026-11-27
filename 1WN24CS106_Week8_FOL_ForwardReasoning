@@ -156,3 +156,7 @@ if result is not False:
     print("Query proved: Criminal(Robert)")
 else:
     print("Query cannot be proved")
+
+Output:
+
+Query proved: Criminal(Robert)
