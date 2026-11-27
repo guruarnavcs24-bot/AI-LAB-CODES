@@ -1,49 +1,51 @@
 import random
 
-N = 4
+def create_board():
+board = [[0 for j in range(4)] for i in range(4)]
 
-def cost(board):
-    attacks = 0
-    for i in range(N):
-        for j in range(i + 1, N):
-            if board[i] == board[j] or abs(board[i] - board[j]) == abs(i - j):
-                attacks += 1
-    return attacks
+for col in range(4):
+row = random.randint(0, 3) board[row][col] = 1
+return board def cost(board):
+conflicts = 0
+for i in range(4): for j in range(4):
+if board[i][j] == 1:
+for k in range(j + 1, 4):
+ 
+for r in range(4):
+if board[r][k] == 1:
+if abs(i - r) == abs(j - k): conflicts += 1
+return conflicts def hill_climbing():
+while True:
+board = create_board() print("Initial board") display(board)
 
-def hill_climbing():
-    while True:
-        board = [random.randint(0, N - 1) for _ in range(N)]
+while True:
+current_cost = cost(board)
+if current_cost == 0: print("Solution found:") display(board)
+return
+best_board = None best_cost = current_cost
 
-        while True:
-            current_cost = cost(board)
+for col in range(4): for row in range(4):
+if board[row][col] == 0: new_board = [r[:] for r in board]
 
-            if current_cost == 0:
-                return board
+for i in range(4): new_board[i][col] = 0
 
-            best_board = board[:]
-            best_cost = current_cost
+new_board[row][col] = 1 new_cost = cost(new_board)
 
-            for col in range(N):
-                for row in range(N):
-                    if row != board[col]:
-                        neighbor = board[:]
-                        neighbor[col] = row
-                        neighbor_cost = cost(neighbor)
+if new_cost < best_cost: best_cost = new_cost best_board = new_board
 
-                        if neighbor_cost < best_cost:
-                            best_cost = neighbor_cost
-                            best_board = neighbor
+if best_board is None: break
+board = best_board def display(board):
+for row in board: print(row)
 
-            if best_cost >= current_cost:
-                break
+hill_climbing()
+ 
+Output:
 
-            board = best_board
-
-def print_board(board):
-    for row in range(N):
-        print(" ".join("Q" if board[col] == row else "." for col in range(N)))
-
-solution = hill_climbing()
-print("Solution:", solution)
-print("Cost:", cost(solution))
-print_board(solution)
+Initial board [0, 0, 0, 0]
+[0, 0, 0, 0]
+[0, 1, 0, 0]
+[1, 0, 1, 1]
+Solution found: [0, 1, 0, 0]
+[0, 0, 0, 0]
+[0, 0, 0, 0]
+[1, 0, 1, 1]
