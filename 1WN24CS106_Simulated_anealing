@@ -1,86 +1,50 @@
-import random
-import math
+import random import math
 
-N = 8
+def create_board():
+board = [[0 for j in range(4)] for i in range(4)]
 
+for col in range(4):
+row = random.randint(0, 3)
+ 
+board[row][col] = 1 return board
+def cost(board): conflicts = 0
 
-def calculate_cost(board):
-    """Count pairs of queens attacking each other."""
-    cost = 0
+for i in range(4): for j in range(4):
+if board[i][j] == 1:
+for k in range(j + 1, 4): for r in range(4):
+if board[r][k] == 1:
+if abs(i - r) == abs(j - k): conflicts += 1
+return conflicts
 
-    for i in range(N):
-        for j in range(i + 1, N):
-            if (board[i] == board[j] or
-                    abs(board[i] - board[j]) == abs(i - j)):
-                cost += 1
+def simulated_annealing(): for restart in range(100):
+board = create_board() print("Initial board") display(board) temperature = 100.0
 
-    return cost
+while temperature > 0.01: current_cost = cost(board)
 
+if current_cost == 0: print("Solution found:") display(board)
+return
 
-def print_board(board):
-    for row in range(N):
-        for col in range(N):
-            if board[col] == row:
-                print("Q", end=" ")
-            else:
-                print(".", end=" ")
-        print()
-    print()
+col = random.randint(0, 3) row = random.randint(0, 3)
 
+while board[row][col] == 1: row = random.randint(0, 3)
+new_board = [r[:] for r in board] for i in range(4):
+new_board[i][col] = 0
 
-def simulated_annealing():
-    # One queen in each column
-    current = [random.randint(0, N - 1) for _ in range(N)]
-    current_cost = calculate_cost(current)
+new_board[row][col] = 1 new_cost = cost(new_board) delta = current_cost - new_cost
 
-    temperature = 100.0
-    cooling_rate = 0.995
-    minimum_temperature = 0.0001
-    iteration = 0
+if delta < 0 or random.random() < math.exp(-delta / temperature): board = new_board
 
-    while temperature > minimum_temperature:
-        if current_cost == 0:
-            break
+temperature *= 0.995
+ 
+print("Solution not found. Run again.")
 
-        # Create a neighboring state
-        neighbor = current[:]
-        col = random.randint(0, N - 1)
-        row = random.randint(0, N - 1)
-
-        while row == neighbor[col]:
-            row = random.randint(0, N - 1)
-
-        neighbor[col] = row
-        neighbor_cost = calculate_cost(neighbor)
-
-        # Change in cost
-        delta = neighbor_cost - current_cost
-
-        # Accept better moves or probabilistically accept
-        # worse moves based on the temperature.
-        if delta < 0:
-            current = neighbor
-            current_cost = neighbor_cost
-        else:
-            probability = math.exp(-delta / temperature)
-
-            if random.random() < probability:
-                current = neighbor
-                current_cost = neighbor_cost
-
-        temperature *= cooling_rate
-        iteration += 1
-
-    print("Iterations:", iteration)
-    print("Final state:", current)
-    print("Final cost:", current_cost)
-    print_board(current)
-
-    if current_cost == 0:
-        print("Solution found!")
-    else:
-        print("No solution found in this run.")
-
-
-if __name__ == "__main__":
-    simulated_annealing()
+def display(board): for row in board:
+print(row) simulated_annealing() Output:
+Initial board [1, 0, 0, 0]
+[0, 0, 1, 1]
+[0, 1, 0, 0]
+[0, 0, 0, 0]
+Solution found: [1, 1, 1, 1]
+[0, 0, 0, 0]
+[0, 0, 0, 0]
+[0, 0, 0, 0]
